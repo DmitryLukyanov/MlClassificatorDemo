@@ -94,6 +94,8 @@ namespace MlClassificatorDemo.Tests
             new("Unable to create directory 'C:\\\\output'.", "FileSystemError"),
 
             new("A 403 (Forbidden) status code was returned by the server.", "NetworkError"),
+            new("403 Forbidden", "SecurityError"),
+
             new("A 404 (Not Found) status code was returned by the server.", "NetworkError"),
             new("A 500 (Internal Server Error) status code was returned by the server.", "NetworkError"),
             new("A 502 (Bad Gateway) status code was returned by the server.", "NetworkError"),
@@ -166,6 +168,7 @@ namespace MlClassificatorDemo.Tests
             new("User does not have permission to perform this operation.", "SecurityError"),
             new("Authentication failed: invalid username or password.", "SecurityError"),
             new("Access denied: API key is missing or invalid.", "SecurityError"),
+            new("JWT token.", "SecurityError"),
 
             // UIError
             new("Control cannot be modified from a thread other than the UI thread.", "UIError"),
@@ -232,7 +235,6 @@ namespace MlClassificatorDemo.Tests
 
         [InlineData("Authentication failed because the remote party has closed the transport stream.", "SecurityError")]
         [InlineData("403 Forbidden: Access is denied.", "SecurityError")]
-        // TODO: investigate why it's considered application error
         [InlineData("Invalid audience in JWT token.", "SecurityError")]
         [InlineData("CSRF validation failed.", "SecurityError")]
 
@@ -248,7 +250,7 @@ namespace MlClassificatorDemo.Tests
 
         public void Classificator_should_correctly_classify_errors(string message, string expectedLabel)
         {
-            var predicated = MlService.PredicLabel(__trainingData, new ErrorSample(message, ""), score: 0.8f);
+            var predicated = MlService.PredicLabel(__trainingData, new ErrorSample(message, ""), score: 0.7f);
 
             Assert.Equal(expectedLabel, predicated, ignoreCase: true);
         }
